@@ -1,0 +1,255 @@
+/* Mise en forme générale pour une application cinéma sombre et moderne */
+:root {
+  color-scheme: dark;
+}
+
+/* Fond principal : image cinéma + overlay pour contraste et lisibilité.
+   - On propose d'abord un fichier local /cinema-bg.jpg (à placer dans /public) comme fallback.
+   - Si absent, on utilise une image libre (Unsplash) hébergée en réseau.
+   - Un overlay radial/linéaire assure la lisibilité du texte et les contrastes.
+*/
+body {
+  margin: 0;
+  /* multiple backgrounds: gradient overlay then image(s) */
+  background-image:
+    radial-gradient(circle at top left, rgba(31,42,68,0.72), rgba(11,17,32,0.78) 45%, rgba(2,5,16,0.92) 100%),
+    linear-gradient(180deg, rgba(2,6,23,0.35), rgba(2,6,23,0.6));
+  /* background layers replaced below by shorthand including image */
+  background-color: #081127;
+  color: #e2e8f0;
+  font-family: "Segoe UI", "Roboto", sans-serif;
+}
+
+/* Couche image : on utilise une variable CSS --app-bg définie côté JS pour
+   pointer vers /cinema.jpg dans /public. Si absente/indisponible, l'URL Unsplash
+   sert de repli. Cela évite à webpack d'essayer de résoudre l'URL statiquement. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* derrière tout le contenu */
+  background-image: var(--app-bg), url('https://images.unsplash.com/photo-1517604931442-56d97e1281c3?auto=format&fit=crop&w=1650&q=80&ixlib=rb-4.0.3&s=0a1d8f8c0c3f7e5b3b0c9d3f2b3a8e6c');
+  background-size: cover, cover;
+  background-position: center center, center center;
+  background-repeat: no-repeat, no-repeat;
+  opacity: 0.55; /* légère atténuation pour éviter concurrence visuelle */
+  filter: saturate(0.95) contrast(0.9) brightness(0.55);
+  pointer-events: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1 0 auto;
+  padding: 4rem 1rem 5rem;
+}
+
+.container-app {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.app-title {
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.app-subtitle {
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+}
+
+.panel {
+  border-radius: 1.25rem;
+  padding: 2rem;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  background: rgba(15, 23, 42, 0.78);
+  box-shadow: 0 22px 45px rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(14px);
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 1rem;
+  color: #94a3b8;
+}
+
+/* Barre de navigation */
+.navbar-custom {
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+.navbar-custom .navbar-brand {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.navbar-custom .navbar-toggler {
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.navbar-custom .navbar-toggler-icon {
+  filter: invert(1) grayscale(1);
+}
+
+.navbar-custom .nav-link {
+  transition: color 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link:focus {
+  color: #f8fafc !important;
+}
+
+/* Pied de page */
+.site-footer {
+  padding: 2.25rem 0;
+  background: rgba(10, 16, 30, 0.92);
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: #f8fafc;
+}
+
+.footer-links {
+  flex-wrap: wrap;
+}
+
+/* Cartes de films */
+.card.h-100 {
+  background: rgba(13, 21, 36, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+}
+
+.card-description {
+  color: #cdd6f4;
+  line-height: 1.55;
+}
+
+.card-img-top {
+  object-fit: cover;
+  height: 320px;
+}
+
+.hr-soft {
+  border-top: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.movie-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  height: 100%;
+}
+
+.movie-card-link:hover .card,
+.movie-card-link:focus-visible .card {
+  transform: translateY(-4px);
+  transition: transform 0.2s ease;
+}
+
+/* Formulaire de filtre : texte blanc sur fond sombre */
+.filter-section .form-label {
+  color: #e5e7eb !important;
+}
+
+.filter-section .form-control,
+.filter-section input.form-control,
+.filter-section textarea.form-control {
+  color: #f9fafb !important;
+  -webkit-text-fill-color: #f9fafb !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.30) !important;
+}
+
+.filter-section .form-control::placeholder {
+  color: #cbd5e1 !important;
+  opacity: 1 !important;
+}
+
+.filter-section .form-control:focus {
+  background-color: rgba(255, 255, 255, 0.10) !important;
+  color: #f9fafb !important;
+  -webkit-text-fill-color: #f9fafb !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.35) !important;
+}
+
+/* Formulaire d'ajout : fond clair + texte foncé */
+.add-section .form-label {
+  color: #0f172a !important;
+}
+
+.add-section .form-control,
+.add-section input.form-control,
+.add-section textarea.form-control {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.25) !important;
+}
+
+.add-section .form-control::placeholder {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+.add-section .form-control:focus {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.35) !important;
+}
+
+.add-section .form-control:disabled,
+.add-section .form-control[readonly] {
+  color: #334155 !important;
+  background-color: #e2e8f0 !important;
+}
+
+.movie-detail img {
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.movie-trailer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #000;
+}
+
+@media (max-width: 576px) {
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .card-img-top {
+    height: 240px;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+}
